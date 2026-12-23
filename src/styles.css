@@ -1,0 +1,928 @@
+:root {
+  --ivory-light: #fdfaf4;
+  --ivory-base: #f5ede0;
+  --champagne-soft: #ecdfcb;
+  --champagne-deep: #dfd0b8;
+  --gold-foil-1: #d4b986;
+  --gold-foil-2: #b49058;
+  --gold-foil-3: #e7d2a8;
+  --ink-muted: #7a6850;
+  --ribbon-hi: #f2e2c8;
+  --ribbon-mid: #ddc296;
+  --ribbon-deep: #b8955d;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', Georgia, cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--ivory-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Full-screen serene luxury backdrop */
+.scene-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 92% 78% at 50% 42%,
+    rgba(255, 253, 248, 0.96) 0%,
+    rgba(246, 238, 224, 0.9) 46%,
+    rgba(232, 217, 194, 0.94) 82%,
+    rgba(220, 202, 174, 0.98) 100%
+  );
+  isolation: isolate;
+}
+
+/* Soft overhead warm gallery lighting */
+.ambient-light {
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 26% 18%, rgba(255, 249, 232, 0.72) 0%, rgba(255, 249, 232, 0) 48%),
+    radial-gradient(circle at 76% 82%, rgba(212, 184, 134, 0.24) 0%, rgba(212, 184, 134, 0) 45%);
+  animation: ambientBreathe 11s ease-in-out infinite alternate;
+}
+
+@keyframes ambientBreathe {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(1.5%, 1.2%, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+/* Ultra-subtle cotton paper grain texture */
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Soft edge vignette for cinematic framing */
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse 78% 74% at 50% 48%,
+    rgba(255, 255, 255, 0) 52%,
+    rgba(138, 108, 69, 0.085) 84%,
+    rgba(110, 82, 48, 0.16) 100%
+  );
+}
+
+/* Subtle floating warm champagne dust motes */
+.dust-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.dust-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 245, 220, 0.9) 0%,
+    rgba(214, 185, 130, 0.35) 55%,
+    rgba(214, 185, 130, 0) 100%
+  );
+  filter: blur(0.6px);
+  will-change: transform, opacity;
+  animation: dustDrift var(--dur, 18s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes dustDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--peak, 0.48);
+  }
+  50% {
+    transform: translate3d(var(--dx, 14px), var(--dy, -36px), 0) scale(1.1);
+    opacity: var(--peak, 0.55);
+  }
+  82% {
+    opacity: var(--peak, 0.36);
+  }
+  100% {
+    transform: translate3d(calc(var(--dx, 14px) * 1.4), calc(var(--dy, -36px) * 1.8), 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Golden cinematic bloom behind the card during reveal */
+.reveal-bloom {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 780px);
+  height: min(92vw, 780px);
+  transform: translate(-50%, -50%) scale(0.55);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 246, 220, 0.72) 0%,
+    rgba(232, 206, 158, 0.28) 38%,
+    rgba(220, 190, 138, 0) 72%
+  );
+  will-change: transform, opacity;
+}
+
+/* =========================================================
+   FALLING FLOWERS & PETALS RAIN
+   ========================================================= */
+.flower-rain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.15s ease;
+}
+
+.flower-rain.is-active {
+  opacity: 1;
+}
+
+.flower-rain-back {
+  z-index: 3;
+}
+
+.flower-rain-front {
+  z-index: 24;
+}
+
+.flower-drop {
+  position: absolute;
+  top: -40px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: flowerFall var(--fall-dur, 12s) linear var(--fall-delay, 0s) infinite;
+}
+
+.flower-tumble {
+  display: block;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  animation: flowerTumble var(--tumble-dur, 5s) ease-in-out infinite alternate;
+}
+
+.flower-tumble svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 5px rgba(110, 82, 48, 0.14));
+}
+
+@keyframes flowerFall {
+  0% {
+    transform: translate3d(0, -6vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--peak-opacity, 0.8);
+  }
+  50% {
+    transform: translate3d(var(--sway-x, 24px), 52vh, 0) rotate(calc(var(--spin-deg, 220deg) * 0.52));
+    opacity: var(--peak-opacity, 0.8);
+  }
+  88% {
+    opacity: var(--peak-opacity, 0.72);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway-x, 24px) * -0.4), 110vh, 0) rotate(var(--spin-deg, 220deg));
+    opacity: 0;
+  }
+}
+
+@keyframes flowerTumble {
+  0% {
+    transform: perspective(120px) rotateX(18deg) rotateY(-28deg);
+  }
+  100% {
+    transform: perspective(120px) rotateX(-24deg) rotateY(32deg);
+  }
+}
+
+/* =========================================================
+   3D BOOK-STYLE FOLDED "THANK YOU" CARD (STAGE 1)
+   ========================================================= */
+.stage-viewport {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1800px;
+  perspective-origin: 50% 48%;
+}
+
+/* Soft grounded shadow beneath the floating card */
+.book-floor-shadow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--book-w, 330px);
+  height: 36px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4;
+  transform: translate(-50%, calc(var(--book-h, 462px) * 0.5 + 32px));
+  background: radial-gradient(
+    ellipse at center,
+    rgba(82, 58, 30, 0.24) 0%,
+    rgba(96, 70, 38, 0.1) 48%,
+    rgba(96, 70, 38, 0) 76%
+  );
+  filter: blur(11px);
+  will-change: transform, opacity;
+}
+
+/* Interactive closed card button */
+.book-hit-area {
+  position: relative;
+  width: var(--book-w, 330px);
+  height: var(--book-h, 462px);
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  z-index: 6;
+  will-change: transform;
+}
+
+.book-hit-area:focus-visible {
+  outline: 2px solid rgba(185, 151, 98, 0.55);
+  outline-offset: 18px;
+  border-radius: 4px;
+}
+
+.book-hit-area.is-locked {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Whole 3D folded card assembly */
+.book-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+/* Ambient multi-layered card shadow */
+.book-back-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 5px 5px 2px;
+  transform: translateZ(-10px);
+  box-shadow:
+    0 28px 64px -18px rgba(72, 50, 24, 0.26),
+    0 10px 26px -8px rgba(72, 50, 24, 0.16),
+    0 1px 3px rgba(72, 50, 24, 0.08);
+  pointer-events: none;
+}
+
+/* Soft animated champagne-gold outer halo glow around closed intro card */
+.book-ambient-glow {
+  position: absolute;
+  inset: -26px;
+  border-radius: 26px;
+  transform: translateZ(-14px);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 74% at 50% 50%,
+    rgba(255, 245, 214, 0.68) 0%,
+    rgba(226, 194, 134, 0.4) 44%,
+    rgba(214, 178, 114, 0.16) 68%,
+    rgba(214, 178, 114, 0) 82%
+  );
+  filter: blur(22px);
+  will-change: transform, opacity;
+  animation: cardHaloPulse 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes cardHaloPulse {
+  0% {
+    opacity: 0.52;
+    transform: translateZ(-14px) scale(0.96);
+  }
+  100% {
+    opacity: 0.94;
+    transform: translateZ(-14px) scale(1.045);
+  }
+}
+
+/* Delicate shimmering gold rim aura hugging the closed card perimeter */
+.book-rim-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 5px 8px 8px 5px;
+  transform: translateZ(-4px);
+  pointer-events: none;
+  padding: 2.5px;
+  overflow: hidden;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: rimGlowBreath 3.6s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+.book-rim-glow::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(212, 178, 112, 0.18) 0deg,
+    rgba(255, 244, 210, 0.95) 45deg,
+    rgba(212, 178, 112, 0.16) 110deg,
+    rgba(255, 248, 226, 0.85) 185deg,
+    rgba(212, 178, 112, 0.15) 255deg,
+    rgba(246, 222, 166, 0.9) 320deg,
+    rgba(212, 178, 112, 0.18) 360deg
+  );
+  animation: rimSpin 7.5s linear infinite;
+  will-change: transform;
+}
+
+@keyframes rimSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rimGlowBreath {
+  0% {
+    opacity: 0.56;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Stacked cream cardstock thickness visible on right edge */
+.book-page-edge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  width: 9px;
+  height: calc(100% - 4px);
+  transform-origin: right center;
+  transform: rotateY(90deg) translateZ(0px);
+  background: repeating-linear-gradient(
+    to right,
+    #efe4d1 0px,
+    #e2d3ba 1.2px,
+    #f6efe2 2.4px
+  );
+  border-top: 1px solid rgba(190, 165, 126, 0.35);
+  border-bottom: 1px solid rgba(190, 165, 126, 0.35);
+  pointer-events: none;
+}
+
+/* Left spine outer curve strip */
+.book-spine-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 100%;
+  transform-origin: left center;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, #d8c6a8 0%, #ede2cf 45%, #d6c3a3 100%);
+  pointer-events: none;
+}
+
+/* Right inside base panel (holds the exact supplied wedding thank-you card!) */
+.book-inside-right {
+  position: absolute;
+  inset: 0;
+  border-radius: 1px 4px 4px 1px;
+  background: linear-gradient(160deg, #fdfaf3 0%, #f2e8d6 100%);
+  border: 1px solid rgba(188, 162, 122, 0.38);
+  overflow: hidden;
+  transform: translateZ(0px);
+}
+
+/* Concealed exact card image rendered inside right page while opening */
+.book-inner-card-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.book-inner-card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  filter: none;
+}
+
+/* Subtle spine shadow on the inside right page as cover lifts */
+.inside-spine-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(68, 46, 22, 0.26) 0%,
+    rgba(68, 46, 22, 0.08) 12%,
+    rgba(68, 46, 22, 0) 30%
+  );
+  opacity: 0.9;
+  will-change: opacity;
+}
+
+/* Dynamic cast shadow swept by the swinging front cover */
+.cover-sweep-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(62, 42, 18, 0.34) 0%,
+    rgba(62, 42, 18, 0.14) 38%,
+    rgba(62, 42, 18, 0) 80%
+  );
+  opacity: 0.78;
+  will-change: opacity;
+}
+
+/* =========================================================
+   3D LEFT-HINGED FRONT COVER (SWINGS OPEN LIKE A BOOK!)
+   ========================================================= */
+.book-cover-pivot {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0% 50%;
+  -webkit-transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: translateZ(3px);
+  z-index: 8;
+  will-change: transform;
+}
+
+.cover-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1px 4px 4px 1px;
+  overflow: hidden;
+}
+
+/* OUTER FRONT COVER ("Thank You" + double gold foil frame + satin sheen) */
+.cover-front {
+  transform: translateZ(1.2px);
+  background:
+    radial-gradient(ellipse 90% 80% at 30% 22%, rgba(255, 253, 248, 0.95) 0%, rgba(246, 238, 224, 0.9) 54%, rgba(232, 219, 196, 0.96) 100%);
+  border: 1px solid rgba(188, 160, 118, 0.48);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 252, 246, 0.7),
+    inset 14px 0 22px -12px rgba(96, 68, 34, 0.18),
+    inset -2px 0 6px rgba(255, 252, 246, 0.65);
+}
+
+/* Tactile subtle linen texture on cover */
+.cover-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Left spine vertical fold groove on the front cover */
+.cover-spine-groove {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(128, 96, 56, 0.22) 0%,
+    rgba(255, 251, 242, 0.35) 38%,
+    rgba(140, 108, 66, 0.11) 52%,
+    rgba(255, 252, 244, 0.25) 62%,
+    rgba(140, 108, 66, 0) 100%
+  );
+}
+
+/* Delicate embossed double gold foil frame SVG */
+.cover-frame-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* "Thank You" embossed gold-foil centerpiece */
+.cover-title-block {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 29%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.cover-flourish {
+  width: 78px;
+  height: 16px;
+  margin-bottom: 6px;
+  opacity: 0.78;
+}
+
+.cover-flourish-bottom {
+  margin-bottom: 0;
+  margin-top: 8px;
+  transform: scaleY(-1);
+}
+
+.cover-thank-you {
+  font-family: var(--font-script);
+  font-size: clamp(46px, 12.6vw, 66px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    #8f6b35 0%,
+    #c6a364 26%,
+    #e9d3a3 48%,
+    #ad8648 72%,
+    #caa86c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 250, 238, 0.75)) drop-shadow(0 2px 3px rgba(84, 58, 26, 0.14));
+  white-space: nowrap;
+}
+
+/* Occasional subtle light shimmer sweeping across closed cover */
+.cover-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cover-sheen::after {
+  content: '';
+  position: absolute;
+  top: -35%;
+  left: -70%;
+  width: 55%;
+  height: 170%;
+  transform: rotate(20deg);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 252, 242, 0) 0%,
+    rgba(255, 250, 234, 0.28) 50%,
+    rgba(255, 252, 242, 0) 100%
+  );
+  animation: idleSheen 7.5s ease-in-out 1.4s infinite;
+}
+
+@keyframes idleSheen {
+  0%,
+  56% {
+    transform: rotate(20deg) translate3d(-40%, 0, 0);
+    opacity: 0;
+  }
+  66% {
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: rotate(20deg) translate3d(420%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* INSIDE LEFT COVER (seen as front cover swings past 90deg like a real book) */
+.cover-inside-left {
+  transform: rotateY(180deg) translateZ(1.2px);
+  background:
+    radial-gradient(ellipse at 70% 35%, rgba(255, 250, 238, 0.55) 0%, rgba(232, 214, 182, 0.35) 60%, rgba(196, 168, 122, 0.45) 100%),
+    linear-gradient(155deg, #f3e8d5 0%, #e6d4b6 54%, #dac29b 100%);
+  border: 1px solid rgba(182, 152, 106, 0.45);
+  box-shadow: inset -18px 0 32px -12px rgba(84, 58, 24, 0.24);
+}
+
+.cover-inside-frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(255, 246, 224, 0.48);
+  pointer-events: none;
+}
+
+/* =========================================================
+   TIED CHAMPAGNE SILK SATIN RIBBON & SCULPTED BOW
+   ========================================================= */
+.ribbon-assembly {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 63%;
+  height: 36px;
+  transform: translateY(-50%) translateZ(7px);
+  z-index: 12;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+/* Left & right ribbon halves that smoothly slide apart when untied */
+.ribbon-band {
+  position: absolute;
+  top: 50%;
+  height: 22px;
+  width: 52%;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to bottom,
+    #b6925a 0%,
+    #e5cfa5 18%,
+    #f6ebd4 42%,
+    #d6ba89 68%,
+    #c19e66 88%,
+    #9f7b44 100%
+  );
+  box-shadow:
+    0 5px 10px rgba(72, 48, 22, 0.22),
+    0 1px 2px rgba(72, 48, 22, 0.16),
+    inset 0 1px 0 rgba(255, 250, 236, 0.65),
+    inset 0 -1px 0 rgba(130, 96, 48, 0.42);
+  will-change: transform, opacity;
+}
+
+.ribbon-band::before,
+.ribbon-band::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 249, 232, 0.55);
+}
+
+.ribbon-band::before {
+  top: 3px;
+}
+
+.ribbon-band::after {
+  bottom: 3px;
+  background: rgba(136, 102, 52, 0.35);
+}
+
+.ribbon-band-left {
+  left: 0;
+  border-radius: 2px 0 0 2px;
+}
+
+.ribbon-band-right {
+  right: 0;
+  border-radius: 0 2px 2px 0;
+}
+
+/* Sculpted SVG bow centered over the ribbon waist */
+.ribbon-bow-anchor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(148px, 42vw, 184px);
+  height: clamp(112px, 32vw, 140px);
+  transform: translate(-50%, -26%) translateZ(4px);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(68, 44, 18, 0.24)) drop-shadow(0 2px 3px rgba(68, 44, 18, 0.16));
+}
+
+.ribbon-bow-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bow-part {
+  will-change: transform, opacity;
+  transform-box: fill-box;
+}
+
+.bow-loop-left {
+  transform-origin: 96% 42%;
+}
+
+.bow-loop-right {
+  transform-origin: 4% 42%;
+}
+
+.bow-tail-left {
+  transform-origin: 78% 6%;
+}
+
+.bow-tail-right {
+  transform-origin: 22% 6%;
+}
+
+.bow-knot {
+  transform-origin: 50% 50%;
+}
+
+/* Small minimal tap prompt — ONLY text below card on Stage 1 */
+.tap-instruction {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--book-h, 462px) * 0.5 + 42px);
+  transform: translateX(-50%);
+  z-index: 10;
+  font-family: var(--font-serif);
+  font-size: clamp(11px, 2.8vw, 12.5px);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  pointer-events: none;
+  text-indent: 0.34em;
+  animation: promptPulse 3.2s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes promptPulse {
+  0%,
+  100% {
+    opacity: 0.58;
+  }
+  50% {
+    opacity: 0.96;
+  }
+}
+
+/* =========================================================
+   STAGE 2: EXACT SUPPLIED WEDDING THANK-YOU CARD IMAGE
+   ========================================================= */
+.card-layer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  pointer-events: none;
+  perspective: 1800px;
+  z-index: 14;
+}
+
+.card-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  will-change: transform, opacity;
+  box-shadow:
+    0 28px 70px -18px rgba(68, 46, 22, 0.25),
+    0 10px 26px -8px rgba(68, 46, 22, 0.14),
+    0 1px 3px rgba(68, 46, 22, 0.08);
+}
+
+.card-frame.is-final {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+  pointer-events: auto;
+}
+
+/* Exact original image — zero crop, zero filter, zero distortion, zero overlays */
+.revealed-card-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 900px);
+  max-height: min(90svh, 920px);
+  max-height: min(90dvh, 920px);
+  object-fit: contain;
+  border-radius: 0;
+  filter: none;
+  -webkit-user-drag: none;
+}
+
+/* Short-screen / mobile landscape adjustments */
+@media (max-height: 640px) {
+  .tap-instruction {
+    top: calc(50% + var(--book-h, 350px) * 0.5 + 22px);
+  }
+  .book-floor-shadow {
+    transform: translate(-50%, calc(var(--book-h, 350px) * 0.5 + 18px));
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-light,
+  .dust-mote,
+  .cover-sheen::after,
+  .tap-instruction,
+  .flower-drop,
+  .flower-tumble,
+  .book-ambient-glow,
+  .book-rim-glow,
+  .book-rim-glow::before {
+    animation: none !important;
+  }
+
+  .dust-layer,
+  .flower-rain {
+    display: none;
+  }
+
+  .tap-instruction {
+    opacity: 0.85;
+  }
+}
