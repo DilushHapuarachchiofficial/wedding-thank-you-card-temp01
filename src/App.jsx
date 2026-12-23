@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { cardImageSrc } from './assets/cardImage.js';
 import { playCardOpenSound, stopBackgroundMusic } from './audio/paperSound.js';
 import { FlowerRainBack, FlowerRainFront } from './components/FlowerRain.jsx';
+import { BackgroundArt } from './components/BackgroundArt.jsx';
 
 const DUST_MOTES = [
   { left: '14%', top: '76%', size: 4, dx: 18, dy: -46, dur: 17, delay: 0, peak: 0.42 },
@@ -58,6 +59,7 @@ export default function App() {
   const [cardRatio, setCardRatio] = useState(5 / 7);
   const [viewportTick, setViewportTick] = useState(0);
   const [flowersActive, setFlowersActive] = useState(false);
+  const [downloadSaved, setDownloadSaved] = useState(false);
 
   const reducedMotion = usePrefersReducedMotion();
   const isOpeningRef = useRef(false);
@@ -213,6 +215,8 @@ export default function App() {
       metrics.height / Math.max(finalRect.height, 1),
       1
     );
+    const startDeltaY =
+      window.innerHeight * 0.5 - (finalRect.top + finalRect.height * 0.5);
 
     const tl = gsap.timeline({
       onComplete: () => {
@@ -351,7 +355,7 @@ export default function App() {
         opacity: 1,
         scale: scaleFromBook * 1.03,
         x: 0,
-        y: 0,
+        y: startDeltaY,
       },
       2.06
     )
@@ -379,6 +383,7 @@ export default function App() {
         cardFrame,
         {
           scale: 1,
+          y: 0,
           duration: 0.92,
           ease: 'power3.out',
         },
@@ -417,6 +422,32 @@ export default function App() {
     [handleOpen]
   );
 
+  const handleDownloadCard = useCallback(async () => {
+    const fileName = 'S-and-M-Wedding-Thank-You-Card.jpeg';
+    try {
+      const response = await fetch(cardImageSrc);
+      if (!response.ok) throw new Error('Fetch failed');
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+    } catch {
+      const link = document.createElement('a');
+      link.href = cardImageSrc;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+    setDownloadSaved(true);
+    window.setTimeout(() => setDownloadSaved(false), 2000);
+  }, []);
+
   const stageStyle = {
     '--book-w': `${metrics.width}px`,
     '--book-h': `${metrics.height}px`,
@@ -424,8 +455,9 @@ export default function App() {
 
   return (
     <main className="scene-root" style={stageStyle}>
-      {/* Background atmospheric lighting & paper grain */}
+      {/* Background atmospheric lighting, paper grain & luxury botanical art */}
       <div className="ambient-light" aria-hidden="true" />
+      <BackgroundArt />
       <div className="paper-grain" aria-hidden="true" />
       <div className="vignette" aria-hidden="true" />
 
@@ -717,7 +749,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Stage 2: Exact Supplied Wedding Thank-You Card Image (nothing else!) */}
+      {/* Stage 2: Exact Supplied Wedding Thank-You Card Image + Luxury Download Button */}
       <div className="card-layer">
         <div ref={cardFrameRef} className={`card-frame ${stage === 'opened' ? 'is-final' : ''}`}>
           <img
@@ -729,10 +761,36 @@ export default function App() {
             onLoad={handleCardImageLoad}
           />
         </div>
+
+        <button
+          type="button"
+          className={`download-btn ${stage === 'opened' ? 'is-visible' : ''} ${
+            downloadSaved ? 'is-saved' : ''
+          }`}
+          onClick={handleDownloadCard}
+          aria-label="Download wedding thank you card image"
+          tabIndex={stage === 'opened' ? 0 : -1}
+        >
+          {downloadSaved ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 13l4 4L19 7" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 4v11" />
+              <path d="M7 10.5l5 5 5-5" />
+              <path d="M5 19.5h14" />
+            </svg>
+          )}
+          <span>{downloadSaved ? 'Saved' : 'Download Card'}</span>
+        </button>
       </div>
 
       {/* Foreground outer-margin tiny falling flowers/petals rain */}
       <FlowerRainFront active={flowersActive} />
+
+      {/* Subtle footer credit */}
+      <footer className="brand-footer">Design by K &amp; D Designs</footer>
     </main>
   );
 }

@@ -106,6 +106,85 @@ body,
   );
 }
 
+/* =========================================================
+   LUXURY BOTANICAL BACKGROUND ART (MATCHING IVORY & GOLD)
+   ========================================================= */
+.bg-art-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.bg-art-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.72;
+}
+
+.bg-art-corner {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.bg-art-tl {
+  top: -12px;
+  left: -12px;
+  width: clamp(190px, 34vw, 390px);
+  height: auto;
+  animation: botanicalSwayA 14s ease-in-out infinite alternate;
+  transform-origin: 0% 0%;
+}
+
+.bg-art-br {
+  bottom: -12px;
+  right: -12px;
+  width: clamp(190px, 34vw, 390px);
+  height: auto;
+  transform: rotate(180deg);
+  animation: botanicalSwayB 15s ease-in-out infinite alternate;
+  transform-origin: 50% 50%;
+}
+
+.bg-art-tr {
+  top: -8px;
+  right: -8px;
+  width: clamp(140px, 24vw, 270px);
+  height: auto;
+  opacity: 0.82;
+}
+
+.bg-art-bl {
+  bottom: -8px;
+  left: -8px;
+  width: clamp(140px, 24vw, 270px);
+  height: auto;
+  transform: rotate(180deg);
+  opacity: 0.78;
+}
+
+@keyframes botanicalSwayA {
+  0% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: rotate(1.6deg) translate3d(4px, 3px, 0);
+  }
+}
+
+@keyframes botanicalSwayB {
+  0% {
+    transform: rotate(180deg) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: rotate(181.6deg) translate3d(4px, 3px, 0);
+  }
+}
+
 /* Subtle floating warm champagne dust motes */
 .dust-layer {
   position: absolute;
@@ -842,16 +921,21 @@ body,
 }
 
 /* =========================================================
-   STAGE 2: EXACT SUPPLIED WEDDING THANK-YOU CARD IMAGE
+   STAGE 2: EXACT SUPPLIED WEDDING THANK-YOU CARD + DOWNLOAD
    ========================================================= */
 .card-layer {
   position: fixed;
   inset: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
-    max(20px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  gap: clamp(14px, 2.2dvh, 22px);
+  padding:
+    max(18px, env(safe-area-inset-top))
+    max(18px, env(safe-area-inset-right))
+    max(44px, calc(env(safe-area-inset-bottom) + 34px))
+    max(18px, env(safe-area-inset-left));
   pointer-events: none;
   perspective: 1800px;
   z-index: 14;
@@ -884,13 +968,118 @@ body,
   display: block;
   width: auto;
   height: auto;
-  max-width: min(92vw, 900px);
-  max-height: min(90svh, 920px);
-  max-height: min(90dvh, 920px);
+  max-width: min(88vw, 760px);
+  max-height: min(74svh, 780px);
+  max-height: min(74dvh, 780px);
   object-fit: contain;
   border-radius: 0;
   filter: none;
   -webkit-user-drag: none;
+}
+
+/* Sleek Champagne-Gold Luxury Download Button */
+.download-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(182, 146, 86, 0.56);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 252, 246, 0.88) 0%,
+    rgba(244, 233, 212, 0.86) 52%,
+    rgba(235, 220, 192, 0.88) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #6e5534;
+  font-family: var(--font-serif);
+  font-size: clamp(12px, 3vw, 13.5px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-indent: 0.24em;
+  cursor: pointer;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  box-shadow:
+    0 10px 26px -10px rgba(92, 66, 30, 0.28),
+    0 1px 0 rgba(255, 253, 248, 0.8) inset;
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease;
+  z-index: 25;
+}
+
+.download-btn.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.download-btn:hover {
+  border-color: rgba(172, 130, 62, 0.82);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 253, 249, 0.96) 0%,
+    rgba(243, 229, 200, 0.96) 55%,
+    rgba(232, 212, 174, 0.96) 100%
+  );
+  color: #533e22;
+  box-shadow:
+    0 14px 30px -10px rgba(92, 66, 30, 0.34),
+    0 0 18px rgba(218, 184, 120, 0.24),
+    0 1px 0 rgba(255, 253, 248, 0.9) inset;
+  transform: translate3d(0, -1.5px, 0);
+}
+
+.download-btn:active {
+  transform: translate3d(0, 0.5px, 0) scale(0.985);
+}
+
+.download-btn:focus-visible {
+  outline: 2px solid rgba(185, 148, 86, 0.65);
+  outline-offset: 4px;
+}
+
+.download-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.download-btn:hover svg {
+  transform: translateY(1.5px);
+}
+
+.download-btn.is-saved {
+  border-color: rgba(142, 120, 74, 0.72);
+  color: #5a4829;
+}
+
+/* Subtle bottom footer credit: Design by K & D Designs */
+.brand-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(10.5px, 2.4vw, 12px);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: rgba(122, 102, 74, 0.72);
+  pointer-events: none;
+  z-index: 26;
 }
 
 /* Short-screen / mobile landscape adjustments */
@@ -900,6 +1089,16 @@ body,
   }
   .book-floor-shadow {
     transform: translate(-50%, calc(var(--book-h, 350px) * 0.5 + 18px));
+  }
+  .revealed-card-image {
+    max-height: 66dvh;
+  }
+  .download-btn {
+    padding: 9px 22px;
+  }
+  .card-layer {
+    gap: 10px;
+    padding-bottom: max(34px, calc(env(safe-area-inset-bottom) + 28px));
   }
 }
 
@@ -913,7 +1112,9 @@ body,
   .flower-tumble,
   .book-ambient-glow,
   .book-rim-glow,
-  .book-rim-glow::before {
+  .book-rim-glow::before,
+  .bg-art-tl,
+  .bg-art-br {
     animation: none !important;
   }
 
